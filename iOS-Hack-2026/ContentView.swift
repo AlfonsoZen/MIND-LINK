@@ -1,21 +1,30 @@
-//
-//  ContentView.swift
-//  iOS-Hack-2026
-//
-//  Created by Alfonso Zendejas on 18/04/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            HomeView()
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+            
+            JournalView()
+                .tabItem {
+                    Label("Journal", systemImage: "text.badge.plus")
+                }
+            
+            AppointmentsView()
+                .tabItem {
+                    Label("Citas", systemImage: "calendar")
+                }
+            
+            Text("Perfil View")
+                .tabItem {
+                    Label("Perfil", systemImage: "person.fill")
+                }
         }
-        .padding()
+        // Tint color para el ícono seleccionado
+        .accentColor(.black) 
     }
 }
 
